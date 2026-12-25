@@ -9,8 +9,9 @@ use crate::data::Time;
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
 pub enum Speed {
-    #[default]
     Paused,
+    /// A new game opens with the highway already moving.
+    #[default]
     Normal,
     Fast,
     Fastest,
@@ -67,7 +68,10 @@ mod tests {
 
     #[test]
     fn time_stands_still_while_paused() {
-        let mut clock = Clock::default();
+        let mut clock = Clock {
+            speed: Speed::Paused,
+            ..Clock::default()
+        };
         assert!(!clock.step(&World::load().unwrap().time));
         assert_eq!(clock.steps, 0);
     }

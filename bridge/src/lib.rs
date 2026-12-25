@@ -27,6 +27,48 @@ impl Bridge {
         self.city.step();
     }
 
+    /// Metres from one side of the scenery to the other.
+    #[wasm_bindgen(js_name = farAcross)]
+    pub fn far_across(&self) -> i32 {
+        city::land::FAR_HALF * 2
+    }
+
+    /// Heights of the map in centimetres, in rows from north to south.
+    pub fn heights(&self) -> Vec<i16> {
+        self.city.land().near.heights.clone()
+    }
+
+    /// The same for the scenery around the map.
+    #[wasm_bindgen(js_name = farHeights)]
+    pub fn far_heights(&self) -> Vec<i16> {
+        self.city.land().far.heights.clone()
+    }
+
+    /// Four numbers for each point: x, y, z, and 1 on a bridge.
+    pub fn highway(&self) -> Vec<f32> {
+        let points = &self.city.land().highway.points;
+        points
+            .iter()
+            .flat_map(|p| [p.x, p.y, p.z, f64::from(u8::from(p.bridge))])
+            .map(|value| value as f32)
+            .collect()
+    }
+
+    /// Five numbers for each tree: x, y, z, kind and size.
+    pub fn trees(&self) -> Vec<f32> {
+        let trees = &self.city.land().trees;
+        trees
+            .iter()
+            .flat_map(|t| [t.x, t.y, t.z, f64::from(t.kind as u8), t.size])
+            .map(|value| value as f32)
+            .collect()
+    }
+
+    /// Nine numbers for each vehicle: id, kind, tint, position and facing.
+    pub fn vehicles(&self) -> Vec<f32> {
+        self.city.vehicle_poses()
+    }
+
     #[wasm_bindgen(js_name = stepsDone)]
     pub fn steps_done(&self) -> u32 {
         self.city.steps_done()

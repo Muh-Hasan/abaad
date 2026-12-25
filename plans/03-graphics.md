@@ -75,13 +75,7 @@ Low, medium and high change shadows, contact shading, distance and crowd size. T
 
 ## What the sketch showed
 
-Run on 25 December 2026 in Chrome at 1600 × 900, on the laptop described in [the engine plan](02-engine.md). One detailed street held about 1 million triangles before vehicles and people.
-
-| Graphics chip | Frames a second |
-| --- | --- |
-| RTX 3060, everything on | 50 |
-| Iris Xe, full shadows, no contact shading | 16 |
-| Iris Xe, no contact shading, shadows every fourth frame, fewer pixels | 33 |
+Run on 25 December 2026 in Chrome at 1600 × 900, on the laptop described in [the engine plan](02-engine.md). One detailed street held about 1 million triangles before vehicles and people. With everything on, the RTX 3060 drew 50 frames a second. The Iris Xe drew 16, and 33 with shadows, contact shading and pixels cut.
 
 **This is under the engine plan's limit of 50 on built-in graphics.** The sketch draws everything at full detail and is not optimised. The simpler distant models above must close the gap, and the first real street has to prove it.
 
@@ -98,8 +92,21 @@ Same laptop, 1600 × 900. It added ink lines, surface detail, rounder vehicles a
 | Growing city, last stage | 77 ms | 9 ms |
 
 - **Built-in graphics are still far too slow:** about 13 to 16 pictures a second, against a limit of 50. The street was timed before the rounder vehicles and people.
-- **Lines cost almost nothing**, but shimmer a little when the camera moves: about 2.6% of the picture flickered, against 1.2 to 1.6% without them.
+- **Lines cost almost nothing**, but shimmer a little when the camera moves.
 - **Movement:** two of three runs of 3 minutes were clean. In the third, a car and a motorbike overlapped at the junction. The real traffic code must not allow that.
+
+## What the open land showed
+
+The first part of the real game, run on 26 December 2026 in Chrome at 1600 × 900, held to the refresh rate of 50. Three views, 1.3 to 2.9 million triangles. Same laptop.
+
+| Quality | RTX 3060 | Iris Xe |
+| --- | --- | --- |
+| High | 20 ms in every view | 32 to 38 ms |
+| Medium | Not measured | 25 to 33 ms |
+| Low | Not measured | 20 to 22 ms, slowest 21 to 42 ms |
+
+- **Built-in graphics come close to 50 pictures a second on low only.** The limit is set for medium, so it is not met yet.
+- It starts on high and steps down by itself when slow. No contact shading, night or rain yet.
 
 ## Order of work
 

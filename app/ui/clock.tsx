@@ -19,7 +19,7 @@ export function Clock({ time, failure, setSpeed }: Props) {
 			</p>
 		);
 	}
-	if (!time.value) return <p class="clock">Getting the land ready…</p>;
+	if (!time.value) return <p class="clock">Laying out the land…</p>;
 	const { date, speed } = time.value;
 	return (
 		<div class="clock">
