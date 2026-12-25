@@ -19,7 +19,7 @@ Each need has three stages. The player's networks move a street from one to the 
 
 ## Water
 
-- A well serves 30 residents. Wells close together share the same water, so they stop scaling.
+- A new town starts with a pump and mains. A well is a stopgap for a few plots beyond them. It serves 30 residents. Wells close together share the same water, so they stop scaling.
 - Without enough water, a building orders a tanker. One visit covers 80 residents for 10 days. A street of 240 people needs three visits every 10 days; a district of 2,400 has about 15 tankers on the road at once.
 - Tankers are real traffic. They wear roads and raise the cost of living.
 - Pumping upstream is clean. Pumping below a sewage outlet makes people ill.

@@ -24,7 +24,7 @@ You start with empty land and a highway. You draw roads, zone land and build net
 
 ## Example: one missing water main
 
-A new street of 240 people outgrows its wells. Tankers come. They are heavy, so the road cracks. Traffic slows, and the buildings stop improving. The player lays a main. The tankers stop, a crew repairs the road, and within a few minutes the houses start to improve. Every system should link up like this.
+A new street of 240 people is built past the end of the water main. Tankers come. They are heavy, so the road cracks. Traffic slows, and the buildings stop improving. The player extends the main. The tankers stop, a crew repairs the road, and within a few minutes the houses start to improve. Every system should link up like this.
 
 ## Rules for every feature
 
@@ -40,7 +40,7 @@ A new street of 240 people outgrows its wells. Tankers come. They are heavy, so 
 - Browser first, desktop later. Open world, no levels. Start from empty land and a highway.
 - Keep expanding by buying land. Cities: Skylines is the reference for scope.
 - An invented port city with Karachi's character: rooftop tanks, painted buses, rickshaws, sandstone, a harbour, monsoon rain. No real places, companies or people.
-- The city starts small and underdeveloped, not as a slum.
+- **The first town is small, clean and ordinary**, never a village or a slum: paved two-lane streets, decent houses, a few shops, and its own water and power. There are no stages to play through.
 - Buildings and road surfaces upgrade and decline by themselves. Widening a road needs the player's click.
 - Plenty of roadside parking and stalls.
 
@@ -56,7 +56,7 @@ All numbers are starting values for play, not facts about real cities. They will
 
 ## Is it fun?
 
-Test the first hour before building more: a tanker appears, the player lays a main, the street recovers. If players do not enjoy that, change the idea before adding systems.
+Test the first hour before building more: a tanker appears, the player extends the main, the street recovers. If players do not enjoy that, change the idea before adding systems.
 
 ## Not in the first version
 

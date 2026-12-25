@@ -20,13 +20,12 @@ Speeds: pause, 1×, 2×, 4×. The player can build while paused.
 
 ## Milestones
 
-Milestones only add tools and allow more land. They never end or change the city.
+A milestone is a number of residents. It opens tools and pays a cash prize, as in the old Abaad. It never changes the look of the city, and the names are only labels. Nothing makes the player pass through a village.
 
 | Residents | Name | Unlocks |
 | --- | --- | --- |
-| 0 | Settlement | Lanes, streets, small homes and shops, workshops, wells, wind power, dump |
-| 250 | Village | Water pump and mains, clinic, primary school, first land purchase |
-| 1,000 | Small town | Sewers, avenues, walk-up flats, offices, bus lines, fire and police |
+| 0 | New town | Paved streets, small homes and shops, small works, wind power, water pump and mains, sewers and an outlet, dump, clinic, primary school. First land purchase at 250 residents |
+| 1,000 | Small town | Avenues, walk-up flats, offices, bus lines, fire and police |
 | 3,000 | Town | Mid-rises, waste collection, car parks, market squares, drains |
 | 8,000 | Large town | Towers, hospital, high school, gas and solar power, trams |
 | 20,000 | City | Glass towers, highways, rail, harbour |
@@ -52,8 +51,8 @@ The game stores **households**, not single people. A household has a home, membe
 
 | Minutes | What happens |
 | --- | --- |
-| 0 to 10 | Join a road to the highway, zone plots, add a well and wind power. First families arrive |
-| 10 to 25 | A kiosk, a few stalls, a dirt lane becomes a paved street |
-| 25 to 40 | Growth outruns the wells. The first tanker appears |
-| 40 to 50 | The player lays a main. Tankers stop, the street improves |
+| 0 to 10 | Join a road to the highway, pave the first streets, zone plots, add a pump, an outlet and wind power. First families arrive |
+| 10 to 25 | Shops open, stalls appear, the first trees and lamps |
+| 25 to 40 | Growth outruns the pump, or runs past the main. The first tanker appears |
+| 40 to 50 | The player adds supply. Tankers stop, the street improves |
 | 50 to 60 | The first new area is bought |

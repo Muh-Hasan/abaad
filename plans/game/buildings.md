@@ -29,6 +29,12 @@ Basic or improvised supply (well, tanker, generator) gives half the points for t
 | --- | --- | --- | --- | --- | --- |
 | Score needed for 20 days | None | 40 | 55 | 70 | 85 |
 
+Three rules kept from the old Abaad:
+
+- **Condition and level are separate.** A worn building repairs itself first, one step at a time, and only then climbs.
+- **There is slack.** Decline starts only when the score is clearly below what the level needs, so a town is not always on edge.
+- **People matter at the top.** Homes reach level 5 only when their households have roots of 60 or more. Mid-rises and towers also need a schooled neighbourhood.
+
 **Rebuild.** The building is replaced by the next size, with a real building site. All of these must be true: 90% full, level 3 or more, strong demand, land value high enough, the zone allows it, and the road can carry it.
 
 | Zone | Smallest | Next | Next | Largest |
@@ -36,12 +42,27 @@ Basic or improvised supply (well, tanker, generator) gives half the points for t
 | Homes (residents) | House 4 | Walk-up flats 24 | Mid-rise 60 | Tower 200 |
 | Offices (jobs) | Small office 12 | Office block 60 | Tower 200 | Glass tower 500 |
 | Shops (jobs) | Kiosk row 4 | Shophouse 16 | Market or arcade 50 | Shopping centre 150 |
-| Industry (jobs) | Workshop 10 | Warehouse 25 | Factory 60 | Modern plant 120 |
+| Industry (jobs) | Small works 10 | Depot 25 | Factory 60 | Modern plant 120 |
 
 - Towers need an avenue, or a transit stop within 300 m. A tower on a small lane would choke it.
 - Neighbouring small plots can join to make room for a larger building.
 - The player can **protect** a building. It still improves, but is never rebuilt.
 - Building sites are limited by the size of the city, so a district changes one plot at a time.
+
+## Where a new building starts
+
+The owner decided that well-developed areas are smart from the start. The details are proposals.
+
+| Area | Usual score of its street | A new building starts at |
+| --- | --- | --- |
+| Simple | Under 55 | Level 1 |
+| Comfortable | 55 to 69 | Level 2 |
+| Upscale | 70 or more | Level 3 |
+
+- The area also decides **which** building appears: a tea hotel on a simple street, a coffee house on an upscale one. The lists are in [growing](../assets/growing.md).
+- Levels 4 and 5 are always earned.
+- The limits above still hold. With tanker water a building cannot pass level 2, wherever it stands.
+- An area is upscale because of the player's services, never because the city is large. If they fail, it slips like any other.
 
 ## The way down
 
