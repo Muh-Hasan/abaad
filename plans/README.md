@@ -12,6 +12,6 @@ Each topic gets its own session: start one and type `/plan-topic`.
 | 2 | [Engine](02-engine.md) | Direction agreed and speed-tested. Engine rules and limits are proposals |
 | 3 | [Graphics](03-graphics.md) | Style, camera and night agreed; the look was updated with topic 4. Details are proposals. Speed on built-in graphics is not yet met |
 | 4 | [Assets and catalogue](04-assets.md) | Direction agreed. The lists in `assets/` are proposals |
-| 5 | Codebase | **Next.** Not started |
-| 6 | [Harness](06-harness.md): skills, agents, guards, checks. Git rules are in [workflow.md](workflow.md) | Ready. Code checks join with topic 5 |
-| 7 | First playable piece | Not started |
+| 5 | [Codebase](05-codebase.md) | Direction agreed. Details are proposals. Next job: `chore/scaffold` |
+| 6 | [Harness](06-harness.md): skills, agents, guards, checks. Git rules are in [workflow.md](workflow.md) | Ready. Code checks join with `chore/scaffold` |
+| 7 | First playable piece | **Next to plan.** Not started |

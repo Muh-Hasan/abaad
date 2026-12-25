@@ -5,6 +5,7 @@ A city builder for the browser, set in an invented port city with Karachi's char
 ## Where to look
 
 - `plans/README.md` lists every topic and its state. Read the overview, then only the file for the system you are working on.
+- `plans/05-codebase.md` says which folder code goes in and how Rust runs through WSL.
 - `plans/workflow.md` has branches, commits and pull requests. `plans/06-harness.md` explains the skills, agents and hooks.
 - `abaad-source/` and `city-builder-handoff/` are old prototypes, for reference only and not in git. Never edit them. Where they disagree with `plans/`, `plans/` wins.
 
