@@ -10,7 +10,18 @@
 | Avenue | 2 each way | Main roads, buses, towers |
 | Highway | 2 or 3 each way | No buildings face it |
 
-Straight and curved drawing, roundabouts, traffic lights, bridges and tunnels. Bridge and tunnel tools may arrive later, but roads store height from the first version.
+Straight and curved drawing, roundabouts, traffic lights, bridges and flyovers. Tunnels come later.
+
+## Shape and junctions
+
+Bridges and flyovers were decided by the owner. The rest is proposed.
+
+- Traffic drives on the left.
+- Roads follow the ground. Each type has a steepest slope and a tightest curve, so every vehicle allowed on it can use it.
+- Two roads that cross at the same height make a junction. If one is high enough above the other, it is a flyover and they do not join.
+- Avenues get turning lanes at junctions. Widths change gradually where road types meet.
+- Highways join other roads only by slip roads, and never have traffic lights.
+- A refused road says why, and what would make it work.
 
 ## Upgrades
 
@@ -41,6 +52,16 @@ Each stretch of road stores damage and dirt, 0 to 100.
 - One drawn car stands for several trips. The ratio is the same across the city, so a busier city always looks busier.
 - Drivers take the quickest route, and change it as roads fill up.
 - Jams delay tankers, waste trucks, buses and ambulances, so traffic is never only about cars.
+
+## Accidents
+
+Decided by the owner: rare, always with a cause, and never any gore. The details are proposals.
+
+- **Causes:** potholes, flooding, dark streets and heavy, fast traffic. A sound, lit, dry road has almost none.
+- The chance belongs to the stretch of road and comes from the save's random numbers, so the same city has the same accidents.
+- A crash blocks one lane until an ambulance and a tow truck have been. Jams delay them, so a badly placed clinic makes it worse.
+- The card names the cause and the fix: "Third crash here this month: no street lights. Restore power."
+- On screen, vehicles stop at an angle with a dent and hazard lights. They never drive through each other.
 
 ## Parking
 
@@ -76,4 +97,6 @@ Parked cars and stalls are counts held by each stretch of road, and drawn from t
 
 - With no bus, minibuses and rickshaws appear on busy routes. They stop anywhere, which slows traffic, but they get people to work.
 - The routes they choose show the player where a bus line is needed.
-- A bus line replaces most of them. Trams, rail and metro follow as the city grows.
+- A bus line needs a **depot** within reach by road. Buses leave it in the morning and return at night. With no depot in reach the line does not run, and says so.
+- People wait at stops, sit if there is a bench, then board. A bus takes only as many as it has room for.
+- A bus line replaces most minibuses and rickshaws. Trams, rail and metro follow as the city grows.
