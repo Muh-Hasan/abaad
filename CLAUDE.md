@@ -1,6 +1,6 @@
 # Abaad
 
-A city builder for the browser, set in an invented port city with Karachi's character. A fresh build, still at the planning stage: there is no game code yet.
+A city builder for the browser, set in an invented port city with Karachi's character. A fresh build. The game code has just started: an empty map with a clock.
 
 ## Where to look
 
@@ -19,7 +19,10 @@ The look is a drawn miniature: simple shapes, true proportions, drawn brick and 
 
 ## Commands
 
+- `bun install`, then `bun run setup`, gets the libraries and tools. Needed once.
+- `bun run dev` starts the game at `http://127.0.0.1:5330` and rebuilds it when Rust or TypeScript changes.
 - `node scripts/check.mjs` checks everything. Run it before every push.
+- `node scripts/rust.mjs cargo test` runs any Rust command through WSL.
 
 ## Rules
 

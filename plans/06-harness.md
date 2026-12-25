@@ -27,14 +27,14 @@ They work one after another, once per pull request.
 | When | What |
 | --- | --- |
 | Before a shell command | `guard.mjs` refuses commits on `main`, merging, tags, releases, force-pushing and repository settings. It catches mistakes; it is not a security wall |
-| After an edit | `format.mjs` runs Biome or rustfmt, if installed |
+| After an edit | `format.mjs` runs Biome or rustfmt |
 | On every pull request | GitHub runs the check command |
 
 `.claude/settings.json` also blocks edits to the two prototype folders and leaves the "Generated with Claude Code" line out of pull requests.
 
 ## The check command
 
-`node scripts/check.mjs`. Today it covers links, file sizes, private details, skill files and the guard's tests. The code checks in [05-codebase.md](05-codebase.md) join it with the first code. There is only ever one command.
+`node scripts/check.mjs`. It covers links, file sizes, private details, skill files, the guard's tests and the code checks in [05-codebase.md](05-codebase.md). There is only ever one command.
 
 ## Our skills
 

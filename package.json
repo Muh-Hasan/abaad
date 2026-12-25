@@ -1,0 +1,24 @@
+{
+	"name": "abaad",
+	"private": true,
+	"type": "module",
+	"packageManager": "bun@1.4.4",
+	"scripts": {
+		"setup": "node scripts/rust.mjs setup && playwright install chromium",
+		"dev": "vite",
+		"build": "vite build",
+		"check": "node scripts/check.mjs"
+	},
+	"dependencies": {
+		"@preact/signals": "2.12.0",
+		"preact": "11.3.0",
+		"three": "0.188.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.12",
+		"@playwright/test": "1.66.1",
+		"@types/three": "0.188.0",
+		"typescript": "7.1.2",
+		"vite": "8.4.6"
+	}
+}

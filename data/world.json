@@ -1,0 +1,4 @@
+{
+	"map": { "areaMetres": 1000, "areasAcross": 4 },
+	"time": { "stepsPerSecond": 10, "stepsPerDay": 120, "daysPerMonth": 30, "monthsPerYear": 12 }
+}

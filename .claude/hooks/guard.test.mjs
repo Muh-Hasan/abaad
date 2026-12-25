@@ -4,7 +4,12 @@ import { check } from "./guard.mjs";
 
 // The stub knows one folder, /work. Anywhere else it cannot tell the branch.
 const on = (branch) => (command) =>
-	check(command, "/work", (folder) => (/work$/.test(folder) ? branch : ""), (name) => !name.includes("."));
+	check(
+		command,
+		"/work",
+		(folder) => (/work$/.test(folder) ? branch : ""),
+		(name) => !name.includes("."),
+	);
 
 const refusedAnywhere = [
 	"git push --force",
@@ -69,7 +74,16 @@ for (const command of refusedAnywhere) test(`refuses: ${command.split("\n")[0]}`
 for (const command of allowedOnBranch) test(`allows: ${command.split("\n")[0]}`, () => assert.equal(on("feat/tanks")(command), null));
 
 test("main takes no commits, merges or pushes", () => {
-	for (const command of ["git commit -m x", "git merge feat/tanks", "git push", "git push origin HEAD", "git push origin @", "git push 2>&1", "git pull origin feat/x"]) assert.ok(on("main")(command), command);
+	for (const command of [
+		"git commit -m x",
+		"git merge feat/tanks",
+		"git push",
+		"git push origin HEAD",
+		"git push origin @",
+		"git push 2>&1",
+		"git pull origin feat/x",
+	])
+		assert.ok(on("main")(command), command);
 });
 
 test("main can be brought up to date", () => {
@@ -82,7 +96,8 @@ test("follows a branch switch inside one command", () => {
 });
 
 test("still knows it is on main when the folder is hard to read", () => {
-	for (const command of ["cd /d/My\\ Games/abaad && git commit -m x", 'cd "$PWD" && git commit -m x', "cd .. 2>/dev/null; git commit -m x"]) assert.ok(on("main")(command), command);
+	for (const command of ["cd /d/My\\ Games/abaad && git commit -m x", 'cd "$PWD" && git commit -m x', "cd .. 2>/dev/null; git commit -m x"])
+		assert.ok(on("main")(command), command);
 });
 
 test("restoring a file is not a branch switch", () => {
