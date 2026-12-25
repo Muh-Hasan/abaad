@@ -2,13 +2,19 @@
 #![forbid(unsafe_code)]
 
 pub mod data;
+pub mod highway;
+pub mod land;
+mod noise;
 pub mod time;
+mod traffic;
 
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use data::World;
+use land::Land;
 use time::{Clock, Date, Speed};
+use traffic::Traffic;
 
 /// What the player asks for.
 #[derive(Clone, Debug, Deserialize, Serialize, TS)]
@@ -30,7 +36,11 @@ pub enum Change {
 pub struct City {
     #[serde(skip)]
     world: World,
+    /// Never changes yet, so it is not part of the mark.
+    #[serde(skip)]
+    land: Land,
     clock: Clock,
+    traffic: Traffic,
     #[serde(skip)]
     changes: Vec<Change>,
 }
@@ -39,9 +49,12 @@ impl City {
     /// # Errors
     /// Says which value in the data files is wrong.
     pub fn new() -> Result<Self, String> {
+        let world = World::load()?;
         let mut city = Self {
-            world: World::load()?,
+            land: Land::make(&world.map),
             clock: Clock::default(),
+            traffic: Traffic::start(&world.vehicles),
+            world,
             changes: Vec::new(),
         };
         city.report_time();
@@ -59,9 +72,27 @@ impl City {
 
     /// Runs one step. Does nothing while paused.
     pub fn step(&mut self) {
+        if self.clock.speed == Speed::Paused {
+            return;
+        }
+        self.traffic
+            .step(&self.world.vehicles, self.world.time.steps_per_second);
         if self.clock.step(&self.world.time) {
             self.report_time();
         }
+    }
+
+    pub fn land(&self) -> &Land {
+        &self.land
+    }
+
+    /// See `Traffic::poses`.
+    pub fn vehicle_poses(&self) -> Vec<f32> {
+        self.traffic.poses(
+            &self.land.highway,
+            &self.world.highway,
+            &self.world.vehicles,
+        )
     }
 
     pub fn steps_done(&self) -> u32 {

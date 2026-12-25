@@ -1,0 +1,8 @@
+[
+	{ "name": "car", "lengthMm": 4300, "speed": 24000, "pickUp": 2200, "slowLane": 26, "fastLane": 74 },
+	{ "name": "motorbike", "lengthMm": 2100, "speed": 19000, "pickUp": 2600, "slowLane": 30, "fastLane": 0 },
+	{ "name": "rickshaw", "lengthMm": 2800, "speed": 13500, "pickUp": 1300, "slowLane": 10, "fastLane": 0 },
+	{ "name": "van", "lengthMm": 4000, "speed": 20000, "pickUp": 1700, "slowLane": 12, "fastLane": 14 },
+	{ "name": "bus", "lengthMm": 9200, "speed": 18500, "pickUp": 1100, "slowLane": 10, "fastLane": 6 },
+	{ "name": "lorry", "lengthMm": 7600, "speed": 16500, "pickUp": 900, "slowLane": 12, "fastLane": 6 }
+]

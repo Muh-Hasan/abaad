@@ -1,6 +1,6 @@
 # Abaad
 
-A city builder for the browser, set in an invented port city with Karachi's character. A fresh build. The game code has just started: an empty map with a clock.
+A city builder for the browser, set in an invented port city with Karachi's character. A fresh build. The game opens on green land with a river, hills and a busy highway. Nothing can be built yet.
 
 ## Where to look
 
