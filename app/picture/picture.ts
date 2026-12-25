@@ -24,6 +24,8 @@ export type Quality = keyof typeof QUALITY;
 const TOO_SLOW = 23;
 const FRAMES_JUDGED = 90;
 const MOST_JUDGED_MS = 4000;
+/** Loading makes the first pictures slow on every computer, so they are not judged. */
+const SETTLING_MS = 3000;
 
 export type Picture = {
 	/** Takes where the vehicles are now. */
@@ -119,6 +121,7 @@ export function startPicture(canvas: HTMLCanvasElement, land: Land): Picture {
 	let judged = 0;
 	let spent = 0;
 	let last = 0;
+	const began = performance.now();
 	let chosen = false;
 	// The gap while the tab was hidden says nothing about speed.
 	document.addEventListener("visibilitychange", () => {
@@ -128,7 +131,7 @@ export function startPicture(canvas: HTMLCanvasElement, land: Land): Picture {
 	const judge = (now: number) => {
 		const took = last ? now - last : 0;
 		last = now;
-		if (chosen || quality === "low" || !took) return;
+		if (chosen || quality === "low" || !took || now - began < SETTLING_MS) return;
 		spent += took;
 		// A very slow computer should not have to wait for many frames.
 		if (++judged < FRAMES_JUDGED && spent < MOST_JUDGED_MS) return;
