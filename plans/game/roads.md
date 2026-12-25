@@ -4,7 +4,7 @@
 
 | Road | Lanes | Use |
 | --- | --- | --- |
-| Dirt lane | 1 each way | Cheap start. Carries little |
+| Dirt lane | 1 each way | Cheap, for farm tracks and back plots. Not the normal start. Carries little |
 | Street | 1 each way | Homes and shops. Can have kerb parking |
 | One-way street | 2 one way | Dense blocks |
 | Avenue | 2 each way | Main roads, buses, towers |

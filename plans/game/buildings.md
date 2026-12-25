@@ -29,6 +29,12 @@ Basic or improvised supply (well, tanker, generator) gives half the points for t
 | --- | --- | --- | --- | --- | --- |
 | Score needed for 20 days | None | 40 | 55 | 70 | 85 |
 
+Three rules kept from the old Abaad:
+
+- **Condition and level are separate.** A worn building repairs itself first, one step at a time, and only then climbs.
+- **There is slack.** Decline starts only when the score is clearly below what the level needs, so a town is not always on edge.
+- **People matter at the top.** Homes reach level 5 only when their households have roots of 60 or more. Mid-rises and towers also need a schooled neighbourhood.
+
 **Rebuild.** The building is replaced by the next size, with a real building site. All of these must be true: 90% full, level 3 or more, strong demand, land value high enough, the zone allows it, and the road can carry it.
 
 | Zone | Smallest | Next | Next | Largest |

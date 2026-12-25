@@ -18,7 +18,7 @@ Everything below is a proposal that follows from these.
 ## The style
 
 - True proportions, simple shapes, soft shadows. One style for everything: no photo textures or scanned people beside plain boxes.
-- **Light ink lines:** thin, dark brown, strong on outer edges, faint inside, fading with distance. A setting turns them off. This is a recommendation; the owner has not chosen yet.
+- **Light ink lines:** thin, dark brown, strong on outer edges, faint inside, fading with distance. A setting turns them off. Agreed by the owner.
 - **The graphics chip draws the surface detail.** It is not stored in picture files.
 - **Colour:** sandstone, cream, faded plaster, dust and sea haze. Strong colour is saved for buses, rickshaws, awnings, signs and laundry, so the eye goes to life in the street.
 - **Dusty ground**, not green lawn. Green is trees, planted strips and parks.

@@ -28,7 +28,7 @@ Everything below is a proposal that follows from these.
 - Every building is a **particular place**: a tea hotel, a flour mill. Not "small shop 3".
 - Each has a name, a picture, a two-line story and what each level adds. The player can browse them in the game.
 - **One data file** holds size, cost, capacity and milestone. Rust and the picture both read it.
-- 167 buildings are planned: 92 that grow by themselves and 75 the player places.
+- 168 buildings are planned: 92 that grow by themselves and 76 the player places.
 - Buildings of one kind also vary in colour, sign, tanks, awnings and balconies, chosen from the save's random numbers.
 
 ## What to make first
@@ -38,10 +38,11 @@ Only what the first hour needs. The rest arrives with the milestone that unlocks
 - **Homes:** 120-yard house, old haveli, courtyard house, narrow corner house
 - **Shops:** tandoor, tea hotel, general store, fruit and vegetable row
 - **Industry:** flour mill, ice factory, block and tile works, small textile mill
-- **Utilities:** well, wind turbine, small dump, pumping station
+- **Utilities:** pumping station, sewage outlet, wind turbine, small dump, well
+- **Services:** clinic, primary school
 - **States:** building site, ruin
 - **Vehicles:** car, motorbike, rickshaw, minibus, tanker, goods lorry, repair truck
-- **Street:** dirt lane, paved street, trees, stalls, lamps, people
+- **Street:** paved street, pavement, trees, stalls, lamps, people
 
 ## Names
 
@@ -82,5 +83,6 @@ Sound waits for the first playable piece. Fonts are open licence and shipped wit
 
 ## Not proven yet
 
+- The sketch's growth page starts with dirt lanes. That start is rejected: see [the game](01-game.md).
 - In the sketch, only cleanliness and planting change as an area improves. No building has its own five levels yet.
 - Ruins, building sites and most of the list have not been drawn.

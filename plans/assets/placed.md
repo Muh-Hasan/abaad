@@ -2,10 +2,9 @@
 
 They never grow by themselves, and they close rather than fall when neglected. The whole list is a proposal. Milestones follow [city](../game/city.md).
 
-| Milestone | Services: 17 | Utilities: 17 | Transport: 10 |
+| Milestone | Services: 17 | Utilities: 18 | Transport: 10 |
 | --- | --- | --- | --- |
-| Settlement | None | Well, wind turbine, small dump | None |
-| Village | Clinic, primary school | Pumping station, water tower | None |
+| New town | Clinic, primary school | Pumping station, water tower, sewage outlet, wind turbine, small dump, well | None |
 | Small town | Fire station, police station, post office, road depot, ambulance station | Sewage ponds, substation | Bus stop, bus depot |
 | Town | Library, community centre | Water treatment plant, waste depot, landfill, drain pump | Car park, bus terminal |
 | Large town | Hospital, high school, college, police headquarters | Gas power station, solar farm, recycling centre, sewage treatment plant | Tram stop, multi-storey car park |
@@ -14,8 +13,7 @@ They never grow by themselves, and they close rather than fall when neglected. T
 
 | Milestone | Parks and seafront: 14 | Landmarks: 9 | Places of worship: 5 |
 | --- | --- | --- | --- |
-| Settlement | Play corner | None | None |
-| Village | Family park, cricket ground | None | Neighbourhood mosque |
+| New town | Play corner, family park, cricket ground | None | Neighbourhood mosque |
 | Small town | Playground | Clock tower | None |
 | Town | Market square, seafront promenade, fishing jetty | Old market hall | Shrine, church, temple |
 | Large town | Botanical garden, sports ground, beach park | Customs house, museum | None |
