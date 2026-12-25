@@ -21,7 +21,7 @@ Everything below is a proposal that follows from these.
 - **Light ink lines:** thin, dark brown, strong on outer edges, faint inside, fading with distance. A setting turns them off. Agreed by the owner.
 - **The graphics chip draws the surface detail.** It is not stored in picture files.
 - **Colour:** sandstone, cream, faded plaster, dust and sea haze. Strong colour is saved for buses, rickshaws, awnings, signs and laundry, so the eye goes to life in the street.
-- **Dusty ground**, not green lawn. Green is trees, planted strips and parks.
+- **Green open land**, decided by the owner: grass, fields, woods, a river and hills, in muted greens. Dust belongs to verges, yards, building sites and neglected streets. A new game must never look like a desert.
 - **Variety:** neighbouring buildings of one kind differ in colour, tanks, awnings, signs and balconies.
 - **Signs** are in Urdu and English, with invented names.
 - **Contact shading**, a soft darkening where things meet, does much of the work of making it look solid.

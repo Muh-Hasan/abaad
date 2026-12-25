@@ -4,7 +4,7 @@ Overview. Details are in `game/`, one file per system. **Read this page, then on
 
 | Working on | Read |
 | --- | --- |
-| Map, land, time, unlocks, residents, coming home | [game/city.md](game/city.md) |
+| Map, land, time, what opens when, residents, coming home | [game/city.md](game/city.md) |
 | Building scores, upgrades, decline | [game/buildings.md](game/buildings.md) |
 | Water, power, sewage, waste, rain | [game/networks.md](game/networks.md) |
 | Roads, traffic, parking, stalls, buses | [game/roads.md](game/roads.md) |
@@ -12,7 +12,7 @@ Overview. Details are in `game/`, one file per system. **Read this page, then on
 
 ## In one paragraph
 
-You start with empty land and a highway. You draw roads, zone land and build networks, and people move in. Wherever you fall behind, the city improvises: tankers bring water, generators hum, cars park on pavements. That keeps people for a while, at a price. Build the real thing and the street improves by itself, up to glass towers. Neglect it and it declines, step by step, until it is gone. People who left remember their home, and come back if you fix the cause in time.
+You start with open green land by a river, and a highway with traffic passing through. You draw roads, zone land and build networks, and people move in. Wherever you fall behind, the city improvises: tankers bring water, generators hum, cars park on pavements. That keeps people for a while, at a price. Build the real thing and the street improves by itself, up to glass towers. Neglect it and it declines, step by step, until it is gone. People who left remember their home, and come back if you fix the cause in time.
 
 ## What the player does, over and over
 
@@ -37,10 +37,11 @@ A new street of 240 people is built past the end of the water main. Tankers come
 
 ## Decided by the owner
 
-- Browser first, desktop later. Open world, no levels. Start from empty land and a highway.
+- Browser first, desktop later. Open world, no levels. Start from open land and a highway, as in the old Abaad: a river, trees and hills, never a desert.
+- **No ladder of settlement, village and town.** Progress is in the buildings and streets. Every tool is open from the start, and money is the limit.
 - Keep expanding by buying land. Cities: Skylines is the reference for scope.
 - An invented port city with Karachi's character: rooftop tanks, painted buses, rickshaws, sandstone, a harbour, monsoon rain. No real places, companies or people.
-- **The first town is small, clean and ordinary**, never a village or a slum: paved two-lane streets, decent houses, a few shops, and its own water and power. There are no stages to play through.
+- **The first streets are clean and ordinary**, never a village or a slum: paved two-lane streets, decent houses, a few shops, and its own water and power.
 - Buildings and road surfaces upgrade and decline by themselves. Widening a road needs the player's click.
 - Plenty of roadside parking and stalls.
 

@@ -18,18 +18,14 @@
 
 Speeds: pause, 1×, 2×, 4×. The player can build while paused.
 
-## Milestones
+## What opens, and when
 
-A milestone is a number of residents. It opens tools and pays a cash prize, as in the old Abaad. It never changes the look of the city, and the names are only labels. Nothing makes the player pass through a village.
+Decided by the owner: **no ladder of settlement, village and town.** The number of residents never unlocks anything and has no names or prizes.
 
-| Residents | Name | Unlocks |
-| --- | --- | --- |
-| 0 | New town | Paved streets, small homes and shops, small works, wind power, water pump and mains, sewers and an outlet, dump, clinic, primary school. First land purchase at 250 residents |
-| 1,000 | Small town | Avenues, walk-up flats, offices, bus lines, fire and police |
-| 3,000 | Town | Mid-rises, waste collection, car parks, market squares, drains |
-| 8,000 | Large town | Towers, hospital, high school, gas and solar power, trams |
-| 20,000 | City | Glass towers, highways, rail, harbour |
-| 50,000 | Metropolis | Metro, large landmarks |
+- **Every tool is open from the start.** Money is the limit: a tram line costs more than a new city has.
+- **Bigger buildings come from better streets.** A house becomes flats, and flats a tower, by the rules in [buildings](buildings.md).
+- **Large projects need something real first**, never a head count: a harbour needs the coast, a university needs a full high school, a metro needs busy bus or tram lines. The card says what is missing.
+- Land can be bought at any time.
 
 ## Residents
 

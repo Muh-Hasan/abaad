@@ -8,6 +8,7 @@ The smallest version of the game that can answer one question: **is it fun?** Th
 - Sound is basic and light.
 - Only the owner tests it for now.
 - Building starts now, in the order below.
+- The look comes with every step. The owner is never asked to judge a bare test screen.
 
 The owner agreed to the rest of this page in outline. Its details and numbers are proposals.
 
@@ -27,7 +28,7 @@ After that the player can keep building on the one square kilometre they own.
 
 | Part | In this piece | Rules |
 | --- | --- | --- |
-| Land | One area of 1 km², fairly flat, with a highway | [city](game/city.md) |
+| Land | Open green land with a river, woods and hills, and a highway with traffic. The player owns one area | [city](game/city.md) |
 | Roads | Paved streets, straight, at any angle, with junctions | [roads](game/roads.md) |
 | Traffic | Cars, motorbikes, rickshaws, tankers, goods lorries, a repair truck | [roads](game/roads.md) |
 | Buildings | Homes, shops and small works, levels 1 to 3 | [buildings](game/buildings.md) |
@@ -56,14 +57,15 @@ Each step is one branch and one pull request that the owner can try.
 | # | Branch | Finished when |
 | --- | --- | --- |
 | 1 | `chore/scaffold` | One command goes to Rust, one change comes back, and the screen shows it |
-| 2 | `feat/roads-traffic` | The player draws streets, and cars cross junctions without ever overlapping |
-| 3 | `feat/homes-families` | Zoned homes are built and households move in |
-| 4 | `feat/water-tankers` | Homes off the main get tankers, and extending it stops them |
-| 5 | `feat/levels-road-wear` | Homes improve or stall with a stated cause, and roads crack and are mended |
-| 6 | `feat/shops-works-money` | People have work, and the budget can run out |
-| 7 | `feat/first-hour` | Sound, short hints and tuned numbers |
+| 2 | `feat/open-land` | A new game opens on green land with a river, trees, hills and a busy highway, in the drawn look |
+| 3 | `feat/roads-traffic` | The player draws streets, and cars cross junctions without ever overlapping |
+| 4 | `feat/homes-families` | Zoned homes are built and households move in |
+| 5 | `feat/water-tankers` | Homes off the main get tankers, and extending it stops them |
+| 6 | `feat/levels-road-wear` | Homes improve or stall with a stated cause, and roads crack and are mended |
+| 7 | `feat/shops-works-money` | People have work, and the budget can run out |
+| 8 | `feat/first-hour` | Sound, short hints and tuned numbers |
 
-**Step 2 carries the biggest risk.** The sketches drew only 13 to 16 pictures a second on built-in graphics, against a limit of 50. The step must reach that limit with one detailed street. If it cannot, simplify the picture before going on.
+**Steps 2 and 3 carry the biggest risk.** The sketches drew only 13 to 16 pictures a second on built-in graphics, against a limit of 50. Step 2 must reach that limit with the open land, and step 3 with one detailed street. If it cannot, simplify the picture before going on.
 
 ## How we judge it
 
