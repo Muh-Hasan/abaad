@@ -27,13 +27,13 @@ Everything below is a proposal that follows from these.
 
 - Every building is a **particular place**: a tea hotel, a flour mill. Not "small shop 3".
 - Each has a name, a picture, a two-line story and what each level adds. The player can browse them in the game.
-- **One data file** holds size, cost, capacity and milestone. Rust and the picture both read it.
+- **One data file** holds size, cost and capacity. Rust and the picture both read it.
 - 168 buildings are planned: 92 that grow by themselves and 76 the player places.
 - Buildings of one kind also vary in colour, sign, tanks, awnings and balconies, chosen from the save's random numbers.
 
 ## What to make first
 
-Only what the first hour needs. The rest arrives with the milestone that unlocks it.
+Only what the first hour needs. The rest is added system by system.
 
 - **Homes:** 120-yard house, old haveli, courtyard house, narrow corner house
 - **Shops:** tandoor, tea hotel, general store, fruit and vegetable row

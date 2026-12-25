@@ -10,7 +10,6 @@ The city starts with 60,000 coins. The budget panel shows where every coin came 
 | Business tax | Staff and customers, not building size |
 | Water and power bills | Buildings on the player's networks. Tanker and generator users pay nothing |
 | Fares, parking, harbour | Use |
-| Milestones | One payment each |
 
 | Spending | Depends on |
 | --- | --- |

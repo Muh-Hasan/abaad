@@ -2,45 +2,45 @@
 
 The player zones land and these appear. Sizes, scores and levels are in [buildings](../game/buildings.md). The whole list is a proposal.
 
-**Area** is how well the street is served: simple, comfortable or upscale. It decides which building appears. **Milestone** is the earliest it can appear.
+**Area** is how well the street is served: simple, comfortable or upscale. It decides which building appears. **Size** is reached by rebuilding on a street that has earned it, never by the size of the city.
 
 ## Homes: 28
 
-| Size and milestone | Simple | Comfortable | Upscale |
+| Size | Simple | Comfortable | Upscale |
 | --- | --- | --- | --- |
-| House, New town | 120-yard house, old haveli, courtyard house, narrow corner house, single-storey quarters | Townhouse, 240-yard house, twin houses | 500-yard bungalow, modern villa with pool, garden bungalow |
-| Walk-up flats, Small town | Flats over shops, old stone flats, quarters block | Garden flats, corner flats with balconies | Boutique apartments, seafront flats |
-| Mid-rise, Town | Eight-storey block | Flats round a courtyard, flats over a supermarket | Terraced apartments, harbour-view apartments |
-| Tower, Large town | None | Twin towers, tower with shops | Sea-view tower, penthouse tower, garden tower |
+| House | 120-yard house, old haveli, courtyard house, narrow corner house, single-storey quarters | Townhouse, 240-yard house, twin houses | 500-yard bungalow, modern villa with pool, garden bungalow |
+| Walk-up flats | Flats over shops, old stone flats, quarters block | Garden flats, corner flats with balconies | Boutique apartments, seafront flats |
+| Mid-rise | Eight-storey block | Flats round a courtyard, flats over a supermarket | Terraced apartments, harbour-view apartments |
+| Tower | None | Twin towers, tower with shops | Sea-view tower, penthouse tower, garden tower |
 
 ## Shops: 30
 
-| Size and milestone | Simple | Comfortable | Upscale |
+| Size | Simple | Comfortable | Upscale |
 | --- | --- | --- | --- |
-| Kiosk row, New town | Tandoor, tea hotel, general store, fruit and vegetable row, cold drinks kiosk, milk shop | Bakery, juice corner | Coffee kiosk, flower shop |
-| Shophouse, Small town | Tailor and cloth shop, nihari house, hardware store, mobile repair shop | Sweet shop, medical store, book depot, family restaurant | Coffee house, boutique, rooftop restaurant |
-| Market or arcade, Town | Fish market, cloth market | Electronics market, wedding hall | Department store, food street |
-| Shopping centre, Large town | None | Shopping arcade | Shopping mall, cinema and mall |
+| Kiosk row | Tandoor, tea hotel, general store, fruit and vegetable row, cold drinks kiosk, milk shop | Bakery, juice corner | Coffee kiosk, flower shop |
+| Shophouse | Tailor and cloth shop, nihari house, hardware store, mobile repair shop | Sweet shop, medical store, book depot, family restaurant | Coffee house, boutique, rooftop restaurant |
+| Market or arcade | Fish market, cloth market | Electronics market, wedding hall | Department store, food street |
+| Shopping centre | None | Shopping arcade | Shopping mall, cinema and mall |
 
 ## Offices: 14
 
-| Size and milestone | Simple | Comfortable | Upscale |
+| Size | Simple | Comfortable | Upscale |
 | --- | --- | --- | --- |
-| Small office, Small town | Trade centre, clearing agents | Lawyers' chambers, travel office | Design studio |
-| Office block, Town | Old merchants' building | Bank branch, newspaper office | Software house |
-| Tower, Large town | None | Office tower | Twin office towers, business centre |
-| Glass tower, City | None | None | Group headquarters, tech campus tower |
+| Small office | Trade centre, clearing agents | Lawyers' chambers, travel office | Design studio |
+| Office block | Old merchants' building | Bank branch, newspaper office | Software house |
+| Tower | None | Office tower | Twin office towers, business centre |
+| Glass tower | None | None | Group headquarters, tech campus tower |
 
 ## Industry: 20
 
 Industry follows levels, not areas. A high level means cleaner air, covered yards and solar roofs. Every site has a yard, a gate, loading bays and lorries.
 
-| Size and milestone | Buildings |
+| Size | Buildings |
 | --- | --- |
-| Small works, New town | Flour mill, ice factory, block and tile works, small textile mill, oil mill, furniture works |
-| Depot, Small town | Warehouse, cold store, container yard, timber yard |
-| Factory, Town | Textile mill, garment factory, food plant, fish processing plant, steel re-rolling mill, soap factory |
-| Modern plant, Large town | Cement works, car assembly plant, medicine factory, modern textile plant |
+| Small works | Flour mill, ice factory, block and tile works, small textile mill, oil mill, furniture works |
+| Depot | Warehouse, cold store, container yard, timber yard |
+| Factory | Textile mill, garment factory, food plant, fish processing plant, steel re-rolling mill, soap factory |
+| Modern plant | Cement works, car assembly plant, medicine factory, modern textile plant |
 
 Three more are placed by the player: see [placed](placed.md).
 
