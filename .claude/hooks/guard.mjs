@@ -10,9 +10,7 @@ const OWNER = "Only the owner does this (plans/workflow.md). Stop and ask them t
 
 /** Text passed to a command is not a command, so heredocs and PowerShell here-strings go first. */
 function withoutTextBlocks(command) {
-	return command
-		.replace(/@(['"])\r?\n[\s\S]*?\r?\n\1@/g, "TEXT")
-		.replace(/<<-?\s*(['"]?)(\w+)\1([^\n]*)\n[\s\S]*?\n\s*\2(?=\s|\)|$)/g, "$3\n");
+	return command.replace(/@(['"])\r?\n[\s\S]*?\r?\n\1@/g, "TEXT").replace(/<<-?\s*(['"]?)(\w+)\1([^\n]*)\n[\s\S]*?\n\s*\2(?=\s|\)|$)/g, "$3\n");
 }
 
 /** Splits a command line into simple commands, each a list of words. */

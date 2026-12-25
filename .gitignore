@@ -6,6 +6,8 @@
 /experiments/
 
 node_modules/
+# Written by the Rust build
+made/
 target/
 dist/
 test-results/

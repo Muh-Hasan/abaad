@@ -65,6 +65,7 @@ Tried on 25 December 2026 with the speed-test city from topic 2: Rust 1.99.1 com
 | Command | Does |
 | --- | --- |
 | `bun install` | Gets the libraries |
+| `bun run setup` | Gets the `wasm-bindgen` tool and the test browser |
 | `bun run dev` | Starts the game, and rebuilds it when Rust or TypeScript changes |
 | `node scripts/check.mjs` | Checks everything |
 
@@ -83,15 +84,12 @@ GitHub runs the same command on every pull request.
 
 ## Experiments
 
-`experiments/` stays on the owner's computer, out of git. Its ideas are rewritten properly, never copied in whole. The two speed tests move to `tools/`.
+`experiments/` stays on the owner's computer, out of git. Its ideas are rewritten properly, never copied in whole. The two speed tests still have to move to `tools/`.
 
-## First job after this
+## Joining the two sides
 
-A separate session on `chore/scaffold` sets this up with an empty map: one command goes to Rust, one change comes back, and the screen shows it. It must also:
-
-- install the matching `wasm-bindgen` tool in WSL and the browser for Playwright
-- make the formatting hook use WSL, because `rustfmt` is not on Windows
-- add these checks to GitHub
+- Rust writes the WebAssembly and the TypeScript types into `app/worker/made/`.
+- The worker notes every command and the step it arrived on. `city/examples/replay.rs` plays that recording outside the browser, and the browser test compares the two cities.
 
 ## Left for later
 
