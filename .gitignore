@@ -1,0 +1,14 @@
+# Earlier prototypes, kept locally for reference
+/abaad-source/
+/city-builder-handoff/
+
+node_modules/
+target/
+dist/
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db
+.env*
+CLAUDE.local.md
+.claude/settings.local.json
