@@ -2,6 +2,9 @@
 /abaad-source/
 /city-builder-handoff/
 
+# Throwaway sketches and speed tests, kept locally
+/experiments/
+
 node_modules/
 target/
 dist/

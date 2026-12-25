@@ -34,7 +34,7 @@ They work one after another, once per pull request.
 
 ## The check command
 
-`node scripts/check.mjs`. Today it covers links, file sizes, private details, skill files and the guard's tests. Topic 5 adds Biome, types, Rust and tests to it. There is only ever one command.
+`node scripts/check.mjs`. Today it covers links, file sizes, private details, skill files and the guard's tests. The code checks in [05-codebase.md](05-codebase.md) join it with the first code. There is only ever one command.
 
 ## Our skills
 
