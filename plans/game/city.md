@@ -24,7 +24,7 @@ Milestones only add tools and allow more land. They never end or change the city
 
 | Residents | Name | Unlocks |
 | --- | --- | --- |
-| 0 | Settlement | Lanes, streets, small homes and shops, workshops, wells, wind power, dump |
+| 0 | Settlement | Lanes, streets, small homes and shops, small works, wells, wind power, dump |
 | 250 | Village | Water pump and mains, clinic, primary school, first land purchase |
 | 1,000 | Small town | Sewers, avenues, walk-up flats, offices, bus lines, fire and police |
 | 3,000 | Town | Mid-rises, waste collection, car parks, market squares, drains |

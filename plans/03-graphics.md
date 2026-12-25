@@ -5,6 +5,8 @@ What the city looks like, how it moves and how close you can get. Where the mode
 ## Decided by the owner
 
 - **Style: detailed miniature.** An architect's model come to life. Chosen from a moving sketch of one street and one junction.
+- **An illustrated look**, similar to [CityRT](https://cityrt.com/en/catalog) but never a copy. Added while planning topic 4.
+- **Drawn surface detail:** brick, stone, planks, worn plaster, curtains and reflections.
 - **Camera:** from the whole map down to about third-floor height. No building interiors, beyond what shows through an open shopfront.
 - **Night is short and bright**, with an "always day" setting.
 - **Subtle movement everywhere:** wind in cloth and trees, people sitting, waiting and boarding.
@@ -16,6 +18,8 @@ Everything below is a proposal that follows from these.
 ## The style
 
 - True proportions, simple shapes, soft shadows. One style for everything: no photo textures or scanned people beside plain boxes.
+- **Light ink lines:** thin, dark brown, strong on outer edges, faint inside, fading with distance. A setting turns them off. This is a recommendation; the owner has not chosen yet.
+- **The graphics chip draws the surface detail.** It is not stored in picture files.
 - **Colour:** sandstone, cream, faded plaster, dust and sea haze. Strong colour is saved for buses, rickshaws, awnings, signs and laundry, so the eye goes to life in the street.
 - **Dusty ground**, not green lawn. Green is trees, planted strips and parks.
 - **Variety:** neighbouring buildings of one kind differ in colour, tanks, awnings, signs and balconies.
@@ -82,6 +86,20 @@ Run on 25 December 2026 in Chrome at 1600 × 900, on the laptop described in [th
 **This is under the engine plan's limit of 50 on built-in graphics.** The sketch draws everything at full detail and is not optimised. The simpler distant models above must close the gap, and the first real street has to prove it.
 
 Three runs of 3 minutes each found no vehicles overlapping or touching people, and nobody off the pavements and crossings, in building walls or walking through the listed street objects. Earlier versions failed this, once in a way the test missed and a close-up picture caught. The real game needs both: a test like this, and a look up close.
+
+## What the second sketch showed
+
+Same laptop, 1600 × 900. It added ink lines, surface detail, rounder vehicles and people, 23 catalogue buildings, and one neighbourhood at five stages of growth.
+
+| Time to draw one picture | Iris Xe | RTX 3060 |
+| --- | --- | --- |
+| Whole street, no surface detail | 63 ms | 11 to 12 ms |
+| Whole street, surface detail | 68 to 69 ms | 11 to 12 ms |
+| Growing city, last stage | 77 ms | 9 ms |
+
+- **Built-in graphics are still far too slow:** about 13 to 16 pictures a second, against a limit of 50. The street was timed before the rounder vehicles and people.
+- **Lines cost almost nothing**, but shimmer a little when the camera moves: about 2.6% of the picture flickered, against 1.2 to 1.6% without them.
+- **Movement:** two of three runs of 3 minutes were clean. In the third, a car and a motorbike overlapped at the junction. The real traffic code must not allow that.
 
 ## Order of work
 
