@@ -31,13 +31,22 @@ export function parse(command) {
 		words = [];
 	};
 	const text = withoutTextBlocks(command).replace(/[\\`]\r?\n/g, " ");
-	for (const char of text) {
+	for (let i = 0; i < text.length; i++) {
+		const char = text[i];
 		if (quote) {
 			if (char === quote) quote = null;
 			else word += char;
-		} else if (char === '"' || char === "'") {
+		} else if (char === "\\" && /[\s"'\\;&|()]/.test(text[i + 1] ?? "")) word = (word ?? "") + text[++i];
+		else if (char === '"' || char === "'") {
 			quote = char;
 			word ??= "";
+		} else if (char === "#" && word === null) {
+			while (i + 1 < text.length && text[i + 1] !== "\n") i++;
+		} else if (char === ">" || char === "<") {
+			// A redirection such as 2>&1 or > file is not an argument.
+			if (/^\d+$/.test(word ?? "")) word = null;
+			endWord();
+			i += /^[<>&]*[ \t]*[^\s;&|()]*/.exec(text.slice(i))[0].length - 1;
 		} else if (/[;&|(){}\n]/.test(char)) endCommand();
 		else if (/\s/.test(char)) endWord();
 		else word = (word ?? "") + char;
@@ -46,18 +55,24 @@ export function parse(command) {
 	return commands;
 }
 
+/** Words that can stand in front of the real command. */
+const PREFIX = /^(if|then|elif|else|do|while|until|!|command|exec|env|time|nohup|sudo|\w+=.*)$/;
+
+const toPath = (folder, path) => resolve(folder, path.replace(/^\/([a-z])\//i, "$1:/"));
+
 const isMain = (ref) => /^\+?(.*:)?(refs\/heads\/)?main$/.test(ref);
 
 function checkPush(args, branch) {
 	if (args.some((a) => /^--(force|mirror|prune)/.test(a) || /^-[a-z]*f/.test(a) || a.startsWith("+"))) return "Force-pushing is not allowed.";
-	if (args.some((a) => a === "--tags" || a === "--follow-tags" || a.includes("refs/tags/"))) return "Pushing tags is not allowed.";
+	if (args.some((a) => a === "--tags" || a === "--follow-tags" || a === "tag" || a.includes("refs/tags/"))) return "Pushing tags is not allowed.";
 	const refs = args.filter((a) => !a.startsWith("-")).slice(1);
 	if (args.includes("--all") || refs.some(isMain)) return "Pushing to main is not allowed.";
-	if (branch === "main" && (refs.length === 0 || refs.includes("HEAD"))) return "Pushing to main is not allowed.";
+	if (branch === "main" && (refs.length === 0 || refs.includes("HEAD") || refs.includes("@"))) return "Pushing to main is not allowed.";
 	return null;
 }
 
-function checkGh(args) {
+function checkGh(all) {
+	const args = all.filter((a, i) => !/^(-R|--repo)(=|$)/.test(a) && !/^(-R|--repo)$/.test(all[i - 1] ?? ""));
 	const [group, action] = args;
 	if (group === "pr" && action === "merge") return "Merging is not allowed.";
 	if (group === "release" && !["list", "view", "download"].includes(action)) return "Changing releases is not allowed.";
@@ -70,16 +85,19 @@ function checkGh(args) {
 	return null;
 }
 
-/** Returns why the command is refused, or null. `branchAt(folder)` gives the branch checked out there. */
-export function check(command, cwd, branchAt) {
+/**
+ * Returns why the command is refused, or null. `branchAt(folder)` gives the branch checked out there,
+ * or "" when it cannot tell. `isBranch(name, folder)` tells a branch from a file.
+ */
+export function check(command, cwd, branchAt, isBranch) {
 	let folder = cwd;
 	let switched = null;
 	for (const words of parse(command)) {
-		while (words.length && /^\w+=/.test(words[0])) words.shift();
+		while (words.length && PREFIX.test(words[0])) words.shift();
 		const name = words[0]?.replace(/^.*[\\/]/, "").replace(/\.exe$/i, "");
 		const args = words.slice(1);
 		if (/^(cd|Set-Location)$/i.test(name ?? "") && args.length) {
-			folder = resolve(folder, args.at(-1).replace(/^\/([a-z])\//i, "$1:/"));
+			folder = toPath(folder, args.at(-1));
 			switched = null;
 		}
 		if (name === "gh") {
@@ -94,19 +112,23 @@ export function check(command, cwd, branchAt) {
 		let at = folder;
 		while (args[0]?.startsWith("-")) {
 			const option = args.shift();
-			if (option === "-C") at = resolve(folder, args.shift().replace(/^\/([a-z])\//i, "$1:/"));
+			if (option === "-C") at = toPath(folder, args.shift() ?? ".");
 			else if (option === "-c") args.shift();
 		}
 		const action = args.shift();
-		const branch = () => switched ?? branchAt(at);
+		// When a folder cannot be read, assume the one the session is in.
+		const branch = () => switched ?? (branchAt(at) || branchAt(cwd));
 		let reason = null;
 		if (action === "switch" || action === "checkout") {
 			const target = args.filter((a) => !a.startsWith("-"))[0];
-			if (target && !args.includes("--")) switched = target;
+			const creates = args.some((a) => /^-[bBcC]$|^--(force-)?create$/.test(a));
+			if (target && !args.includes("--") && (creates || action === "switch" || isBranch(target, at))) switched = target;
 		} else if (action === "push") reason = checkPush(args, branch());
 		else if (action === "tag") {
 			const reads = args.length === 0 || args.some((a) => /^(-l|--list|-n\d*|--contains|--points-at|--merged|--sort.*)$/.test(a));
 			if (!reads) reason = "Tagging is not allowed.";
+		} else if (action === "pull" && branch() === "main" && !args.includes("--ff-only")) {
+			reason = "Do not merge into main. Use git pull --ff-only.";
 		} else if (["commit", "merge", "cherry-pick", "revert", "am"].includes(action) && !args.includes("--ff-only") && branch() === "main") {
 			reason = `Do not ${action} on main. Start a branch first: git switch -c type/topic.`;
 		}
@@ -123,9 +145,18 @@ function branchAt(folder) {
 	}
 }
 
+function isBranch(name, folder) {
+	try {
+		execFileSync("git", ["show-ref", "--verify", "--quiet", `refs/heads/${name}`], { cwd: folder, stdio: "ignore" });
+		return true;
+	} catch {
+		return false;
+	}
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
 	const input = JSON.parse(readFileSync(0, "utf8"));
-	const reason = check(input.tool_input?.command ?? "", input.cwd ?? process.cwd(), branchAt);
+	const reason = check(input.tool_input?.command ?? "", input.cwd ?? process.cwd(), branchAt, isBranch);
 	if (reason) {
 		console.error(reason);
 		process.exit(2);

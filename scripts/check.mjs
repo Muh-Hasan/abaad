@@ -11,16 +11,20 @@ const files = execFileSync("git", ["ls-files", "-co", "--exclude-standard"], { e
 	.split("\n")
 	.filter((file) => file && existsSync(file));
 const lines = (text) => text.trimEnd().split("\n").length;
-const outside = (file) => /^\.claude\/skills\/(threejs|gsap)-/.test(file);
+// A skill that came from someone else keeps its licence beside it.
+const outside = (file) => {
+	const folder = file.match(/^\.claude\/skills\/[^/]+/)?.[0];
+	return Boolean(folder) && (existsSync(`${folder}/LICENSE`) || existsSync(`${folder}/LICENSE.txt`));
+};
 
 for (const file of files) {
 	if (/\.(png|jpg|glb|ktx2|wasm|woff2|ogg)$/.test(file)) continue;
 	const text = readFileSync(file, "utf8");
 
 	// The repository is public.
-	const email = text.match(/[\w.+-]+@[\w-]+\.(com|pk|net|org|io)\b/);
-	if (email && !/noreply|example\./.test(email[0])) problems.push(`${file}: contains an email address`);
-	if (/[A-Z]:[\\/]Users[\\/]|\/Users\/\w+\/|\/home\/(?!runner)\w+\//.test(text)) problems.push(`${file}: contains a path from someone's computer`);
+	const emails = [...text.matchAll(/[\w.+-]+@[\w-]+\.(com|pk|net|org|io)\b/g)].map(([found]) => found);
+	if (emails.some((found) => !/noreply|example\./.test(found))) problems.push(`${file}: contains an email address`);
+	if (/[\\/]Users[\\/]+[^\\/\n]+[\\/]|\/home\/(?!runner)[^/\n]+\//.test(text)) problems.push(`${file}: contains a path from someone's computer`);
 	if (/-----BEGIN [A-Z ]*PRIVATE KEY|\bgh[pousr]_\w{30}|\bgithub_pat_\w{30}|\bsk-[\w-]{30}|\bAKIA[A-Z0-9]{16}\b/.test(text)) problems.push(`${file}: looks like it contains a key`);
 
 	if (!file.endsWith(".md") || outside(file)) continue;
