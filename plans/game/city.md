@@ -2,19 +2,21 @@
 
 ## Map and land
 
-- The map is 4 × 4 km, split into 16 areas of 1 km². The player owns one at the start, where the highway arrives.
+- The map is a square split into equal areas. Their size and number are in [world.json](../../data/world.json). The player owns one at the start, where the highway arrives.
 - Any area that touches owned land can be bought. Each one costs more than the last. Coast, flat land and highway access cost extra.
 - Roads, pipes and lines carry on across area borders. Nothing resets.
 - Ground has real height. Steep land costs more to build on, and low land floods first.
 
 ## Time
 
-| Unit | Length at normal speed |
+The lengths follow from the steps and calendar in [world.json](../../data/world.json). This is how they feel at normal speed:
+
+| Unit | Length |
 | --- | --- |
-| Day (rules run on this) | 12 seconds |
-| Month, 30 days | 6 minutes |
-| Year | 72 minutes. Heat in months 4 to 6, rain in months 7 to 9 |
-| Sunrise to sunrise on screen | 6 minutes, so one visible day is one month |
+| Day (rules run on this) | A few seconds |
+| Month | A few minutes |
+| Year | About an hour. Heat in months 4 to 6, rain in months 7 to 9 |
+| Sunrise to sunrise on screen | One month, so nights are not a flicker |
 
 Speeds: pause, 1×, 2×, 4×. The player can build while paused.
 

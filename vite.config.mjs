@@ -35,6 +35,8 @@ function city() {
 					server.ws.send({ type: "error", err: { message: error.message, stack: "" } });
 				} finally {
 					building = false;
+					// A save made during a failed build still has to be built.
+					if (again) rebuild();
 				}
 			};
 			server.watcher.on("all", (_event, file) => {

@@ -29,7 +29,7 @@ What runs the city, what draws it, and how fast both must be. The look belongs t
 
 ## Rules for the engine (proposals)
 
-- **Fixed steps.** A day is 120 steps, so ten a second at normal speed. Faster speeds run more steps, never different rules. The picture glides between steps.
+- **Fixed steps.** A day is a set number of steps, given in [world.json](../data/world.json). Faster speeds run more steps, never different rules. The picture glides between steps.
 - **Spread the work.** Routes, buildings and households are done in slices across the day. No step does a whole day's work.
 - **Always repeatable.** The same save and the same actions give the same city on every computer. Random numbers come from the save. Rules use only `+ - * /` and `sqrt` on decimals: in the test, `hypot` gave a different city in the browser than outside it. A test compares the two.
 - **Fall behind gently.** If a computer cannot keep up at 4×, time runs slower. Steps are never skipped.
