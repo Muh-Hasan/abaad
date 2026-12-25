@@ -14,4 +14,4 @@ Each topic gets its own session: start one and type `/plan-topic`.
 | 4 | [Assets and catalogue](04-assets.md) | Direction agreed. The lists in `assets/` are proposals |
 | 5 | [Codebase](05-codebase.md) | Direction agreed. Details are proposals. Next job: `chore/scaffold` |
 | 6 | [Harness](06-harness.md): skills, agents, guards, checks. Git rules are in [workflow.md](workflow.md) | Ready. Code checks join with `chore/scaffold` |
-| 7 | First playable piece | **Next to plan.** Not started |
+| 7 | [First playable piece](07-first-playable.md) | Direction agreed. Details are proposals. Building starts with `chore/scaffold` |
