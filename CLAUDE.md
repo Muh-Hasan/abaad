@@ -12,7 +12,7 @@ When a plan and the code disagree, fix one of them in the same pull request.
 
 ## Direction so far
 
-Rust compiled to WebAssembly for all city rules, in a worker. Three.js and TypeScript for the picture. TypeScript for controls and menus. Bun and Vite for tooling, Biome for formatting. Browser first, desktop later with Tauri. This becomes a plan once the owner agrees topic 2.
+Rust compiled to WebAssembly for all city rules, in a worker. Three.js and TypeScript for the picture. TypeScript for controls and menus. Bun and Vite for tooling, Biome for formatting. Desktop and laptop browsers only for now; the desktop app is parked. Details: `plans/02-engine.md`.
 
 ## Commands
 
