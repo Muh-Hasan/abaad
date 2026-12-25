@@ -21,8 +21,8 @@
 1. Start fresh: `git switch main`, `git pull --ff-only`, `git switch -c feat/roof-tanks`.
 2. Make small commits. Each one works.
 3. To catch up, merge `origin/main` into the branch. No force-pushing.
-4. Push, then open a pull request with the template. Use a draft if it is unfinished.
-5. Check it: automatic checks once we have them, then a review by an agent that did not write it, then the owner tries it.
+4. Run `node scripts/check.mjs`, push, then open a pull request with the template. Use a draft if it is unfinished.
+5. Check it: the automatic check, then a review by an agent that did not write it, then the owner tries it.
 6. **The owner merges**, with "Squash and merge", and deletes the branch. The pull request title becomes the commit message.
 7. If `main` breaks, revert first. Fix it on a new branch.
 
@@ -42,7 +42,7 @@ Good: `fix(power): stop feeders flickering when demand equals supply`. Bad: `fix
 
 - One agent, one branch. For two at once, use `git worktree`.
 - Agents push branches and open pull requests. They never commit to `main`, merge, tag, force-push or change repository settings.
-- A pull request says when an agent wrote it.
+- Pull requests carry no "Generated with Claude Code" line.
 
 ## Releases
 
